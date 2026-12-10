@@ -58,7 +58,7 @@ class VaultViewModel(private val app: Application) : AndroidViewModel(app) {
     fun push(s: Screen) { stack.add(s) }
     fun pop(): Boolean { if (stack.isEmpty()) return false; stack.removeAt(stack.size - 1); return true }
     fun openNote(id: String) { push(Screen.NoteS(id)); viewModelScope.launch { repo.touch(id) } }
-    fun openTarget(t: Target) = when (t) {
+    fun openTarget(t: LinkTarget) = when (t) {
         is NoteT -> openNote(t.file.id)
         is QuestionT -> push(Screen.QuestionS(t.item.key))
         is ProblemT -> push(Screen.ProblemS(t.item.key))

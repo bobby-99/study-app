@@ -1,15 +1,15 @@
 package com.studyapp.core
 
-sealed class Target {
+sealed class LinkTarget {
     abstract val key: String
     abstract val title: String
     abstract val folder: String
 }
-data class NoteT(val file: VaultFile) : Target() { override val key get() = "n:${file.id}"; override val title get() = file.title; override val folder get() = file.folder }
-data class QuestionT(val item: QuestionItem) : Target() { override val key get() = "q:${item.key}"; override val title get() = item.q; override val folder get() = item.folder }
-data class ProblemT(val item: ProblemItem) : Target() { override val key get() = "p:${item.key}"; override val title get() = item.title; override val folder get() = item.folder }
+data class NoteT(val file: VaultFile) : LinkTarget() { override val key get() = "n:${file.id}"; override val title get() = file.title; override val folder get() = file.folder }
+data class QuestionT(val item: QuestionItem) : LinkTarget() { override val key get() = "q:${item.key}"; override val title get() = item.q; override val folder get() = item.folder }
+data class ProblemT(val item: ProblemItem) : LinkTarget() { override val key get() = "p:${item.key}"; override val title get() = item.title; override val folder get() = item.folder }
 
-data class Hit(val target: Target, val score: Int)
+data class Hit(val target: LinkTarget, val score: Int)
 
 /** One view of the whole vault: notes, interview questions and coding problems, all linkable to each other. */
 class Vault(val files: List<VaultFile>) {
@@ -30,7 +30,7 @@ class Vault(val files: List<VaultFile>) {
     fun problem(key: String): ProblemItem? = problems.firstOrNull { it.key == key }
 
     /** Ids first (notes, questions, problems), then titles and question text. */
-    fun resolve(raw: String): Target? {
+    fun resolve(raw: String): LinkTarget? {
         val t = raw.trim()
         graph.resolve(t)?.takeIf { it.type == "note" && graph.byIdOrNull(t) != null }?.let { return NoteT(it) }
         qById[t]?.let { return QuestionT(it) }
@@ -41,15 +41,15 @@ class Vault(val files: List<VaultFile>) {
         return null
     }
 
-    private fun linksOf(t: Target): List<String> = when (t) {
+    private fun linksOf(t: LinkTarget): List<String> = when (t) {
         is NoteT -> t.file.links
         is QuestionT -> t.item.links
         is ProblemT -> t.item.links
     }
 
-    private val sources: List<Target> = notes.map { NoteT(it) } + questions.map { QuestionT(it) } + problems.map { ProblemT(it) }
+    private val sources: List<LinkTarget> = notes.map { NoteT(it) } + questions.map { QuestionT(it) } + problems.map { ProblemT(it) }
 
-    private val incoming: Map<String, List<Target>> = HashMap<String, MutableList<Target>>().also { m ->
+    private val incoming: Map<String, List<LinkTarget>> = HashMap<String, MutableList<LinkTarget>>().also { m ->
         for (s in sources) for (raw in linksOf(s)) {
             val d = resolve(raw) ?: continue
             if (d.key == s.key) continue
@@ -58,12 +58,12 @@ class Vault(val files: List<VaultFile>) {
         }
     }
 
-    fun backlinks(t: Target): List<Target> = (incoming[t.key] ?: emptyList()).sortedBy { it.title.lowercase() }
-    fun outgoing(t: Target): List<Target> = linksOf(t).mapNotNull { resolve(it) }.filter { it.key != t.key }.distinctBy { it.key }
-    fun missing(t: Target): List<String> = linksOf(t).filter { resolve(it) == null }.distinct()
+    fun backlinks(t: LinkTarget): List<LinkTarget> = (incoming[t.key] ?: emptyList()).sortedBy { it.title.lowercase() }
+    fun outgoing(t: LinkTarget): List<LinkTarget> = linksOf(t).mapNotNull { resolve(it) }.filter { it.key != t.key }.distinctBy { it.key }
+    fun missing(t: LinkTarget): List<String> = linksOf(t).filter { resolve(it) == null }.distinct()
 
     // ---- search across everything ----
-    private class Entry(val target: Target, val title: String, val tags: String, val body: String)
+    private class Entry(val target: LinkTarget, val title: String, val tags: String, val body: String)
     private val entries: List<Entry> =
         notes.map { Entry(NoteT(it), it.title, it.tags.joinToString(" "), it.searchText) } +
         questions.map { Entry(QuestionT(it), it.q, it.priority + " " + it.depth, "${it.say} ${it.know} ${it.trap}") } +
@@ -84,5 +84,5 @@ class Vault(val files: List<VaultFile>) {
         }.sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.target.title.lowercase() })
     }
 
-    fun bodyOf(t: Target): String = entries.firstOrNull { it.target.key == t.key }?.body ?: ""
+    fun bodyOf(t: LinkTarget): String = entries.firstOrNull { it.target.key == t.key }?.body ?: ""
 }

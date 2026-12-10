@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -170,7 +171,7 @@ private fun linkCtx(vm: VaultViewModel, vault: Vault, ctx: android.content.Conte
 )
 
 @Composable
-private fun RelatedSection(vm: VaultViewModel, vault: Vault, t: Target) {
+private fun RelatedSection(vm: VaultViewModel, vault: Vault, t: LinkTarget) {
     val out = remember(vault, t.key) { vault.outgoing(t) }
     val back = remember(vault, t.key) { vault.backlinks(t) }
     val all = remember(out, back) { (out + back).distinctBy { it.key } }

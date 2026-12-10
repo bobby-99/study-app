@@ -37,9 +37,9 @@ import coil.request.ImageRequest
 import com.studyapp.core.*
 import kotlinx.coroutines.delay
 
-class BlockCtx(val links: LinkCtx, val loadImages: Boolean, val resolve: (String) -> Target?, val onOpen: (Target) -> Unit, val onCreateMissing: (String) -> Unit)
+class BlockCtx(val links: LinkCtx, val loadImages: Boolean, val resolve: (String) -> LinkTarget?, val onOpen: (LinkTarget) -> Unit, val onCreateMissing: (String) -> Unit)
 
-fun kindLabel(t: Target): String = when (t) { is NoteT -> "Note"; is QuestionT -> "Question"; is ProblemT -> "Problem" }
+fun kindLabel(t: LinkTarget): String = when (t) { is NoteT -> "Note"; is QuestionT -> "Question"; is ProblemT -> "Problem" }
 
 @Composable
 fun BlockView(b: Block, ctx: BlockCtx) {

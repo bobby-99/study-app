@@ -44,7 +44,7 @@ private fun tfColors() = OutlinedTextFieldDefaults.colors(
 // ------------------------------------------------------------------ note viewer
 
 @Composable
-fun RelatedRows(vault: Vault, items: List<Target>, onOpen: (Target) -> Unit) {
+fun RelatedRows(vault: Vault, items: List<LinkTarget>, onOpen: (LinkTarget) -> Unit) {
     items.forEach { b ->
         Row(Modifier.fillMaxWidth().clip(R16).background(C.Card).tap({ onOpen(b) }).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (b is NoteT) DocGlyph(C.Accent) else ChatGlyph(C.Accent)
@@ -150,7 +150,7 @@ private fun snippet(text: String, q: String): String {
 }
 
 @Composable
-private fun SearchRow(t: Target, snip: String?, onOpen: () -> Unit) {
+private fun SearchRow(t: LinkTarget, snip: String?, onOpen: () -> Unit) {
     Column(Modifier.fillMaxWidth().clip(R16).background(C.Card).tap(onOpen).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Chip(kindLabel(t), if (t is NoteT) C.Accent else C.Warn)
