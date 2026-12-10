@@ -69,7 +69,7 @@ class VaultViewModel(private val app: Application) : AndroidViewModel(app) {
     // ---- settings ----
     var loadImages by mutableStateOf(prefs.getBoolean("loadImages", true))
         private set
-    fun setLoadImages(v: Boolean) { loadImages = v; prefs.edit().putBoolean("loadImages", v).apply() }
+    fun updateLoadImages(v: Boolean) { loadImages = v; prefs.edit().putBoolean("loadImages", v).apply() }
 
     fun toast(msg: String) = Toast.makeText(app, msg, Toast.LENGTH_SHORT).show()
     fun asset(name: String): String = app.assets.open(name).bufferedReader().use { it.readText() }

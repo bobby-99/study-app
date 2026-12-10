@@ -253,7 +253,7 @@ fun SettingsScreen(vm: VaultViewModel) {
                 Text("Load online images", style = T.row)
                 Text("Off = only images already saved on this phone", style = T.small)
             }
-            Switch(vm.loadImages, { vm.setLoadImages(it) }, colors = SwitchDefaults.colors(checkedTrackColor = C.Accent, checkedThumbColor = Color.White, uncheckedTrackColor = C.SurfaceHi, uncheckedThumbColor = C.Dim, uncheckedBorderColor = Color.Transparent))
+            Switch(vm.loadImages, { vm.updateLoadImages(it) }, colors = SwitchDefaults.colors(checkedTrackColor = C.Accent, checkedThumbColor = Color.White, uncheckedTrackColor = C.SurfaceHi, uncheckedThumbColor = C.Dim, uncheckedBorderColor = Color.Transparent))
         }
         SectionLabel("Ask a chatbot for notes")
         SettingRow("Copy prompt: simple notes", "Default. Short, clean Markdown") { copyText(ctx, "prompt", vm.asset("prompt_simple.txt")); vm.toast("Prompt copied") }
