@@ -1,0 +1,32 @@
+Generate exactly one valid JSON object in a single json code block, with no prose outside it.
+
+Schema (schemaVersion 1):
+{
+  "schemaVersion": 1,
+  "type": "interview",
+  "folder": "Interview/Java",
+  "questions": [
+    {
+      "id": "q-java-super-vs-this",
+      "q": "What is the difference between super and this?",
+      "say": "The 30-second answer, written the way I would say it out loud.",
+      "know": "Deeper details so I am safe on follow-ups. Markdown allowed.",
+      "trap": "The follow-up question interviewers usually ask next, with a short answer.",
+      "priority": "P0",
+      "depth": "L1",
+      "links": []
+    }
+  ]
+}
+
+Rules:
+- priority: P0 = asked in almost every interview, P1 = asked often, P2 = asked sometimes.
+- depth: L1 = recognise it and say one clear sentence, L2 = explain with an example, L3 = explain internals and trade-offs.
+- Use a stable kebab-case id per question that starts with q-. Do not reuse ids.
+- Folder is Interview/<Topic>, for example Interview/Java, Interview/SQL, Interview/Spring Boot, Interview/HR.
+- links may hold ids of notes or other questions only if you are sure they exist. Otherwise leave it empty.
+- Be accurate and current. Prefer concrete examples. No filler.
+- JSON must be valid: escape quotes and newlines inside strings, no trailing commas, no comments.
+- If there are many questions, return a first batch and offer to continue.
+
+Topic and number of questions:

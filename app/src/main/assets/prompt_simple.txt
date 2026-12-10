@@ -1,0 +1,28 @@
+Generate exactly one valid JSON object in a single json code block, with no prose outside it.
+
+Schema (schemaVersion 1):
+{
+  "schemaVersion": 1,
+  "type": "note",
+  "id": "kebab-case-unique-id",
+  "title": "Note title",
+  "folder": "Subject/Topic",
+  "tags": ["tag"],
+  "links": [],
+  "blocks": [
+    {"kind": "markdown", "text": "Full Markdown here"}
+  ]
+}
+
+Rules:
+- A simple topic is ONE markdown block. Do not add blocks for decoration or force a fixed lesson structure.
+- Markdown supports headings, lists, quotes, tables, links, inline `code`, fenced code blocks with a language, and math written as $...$ (inline) or $$...$$ (display).
+- Other block kinds you may use only when they genuinely help: {"kind":"code","lang":"java","code":"..."}, {"kind":"callout","tone":"tip|warn|info","text":"..."}, {"kind":"table","headers":[],"rows":[[]]}, {"kind":"image","url":"https://...","caption":"..."}, {"kind":"math","latex":"..."}.
+- Choose a sensible folder for the topic (use / for subfolders, for example Java/Collections).
+- Prefer plain-language intuition first, then precise detail, then a relevant example. Mention important edge cases. Keep it technically accurate.
+- Do not invent image URLs or note ids. Omit image blocks if you have no real https link. Use [[Note Title]] only for notes you know exist.
+- JSON must be valid: escape quotes and newlines inside strings (use \n), no trailing commas, no comments.
+- If the topic needs several notes, return {"schemaVersion":1,"files":[ note, note ]}. Otherwise return one note, and offer to continue in a follow-up.
+- Never output scripts or unsupported components.
+
+Topic:

@@ -1,0 +1,515 @@
+{
+  "format": "studyapp-vault",
+  "schemaVersion": 1,
+  "folders": [],
+  "files": [
+    {
+      "type": "note",
+      "schemaVersion": 1,
+      "id": "welcome",
+      "title": "Start here",
+      "folder": "Welcome",
+      "tags": [
+        "guide"
+      ],
+      "links": [
+        "java-inheritance",
+        "sql-joins",
+        "Inheritance in Java",
+        "Joins in SQL",
+        "java-hashmap"
+      ],
+      "blocks": [
+        {
+          "kind": "markdown",
+          "text": "# Welcome\n\nThis vault is **local only**. Notes are JSON files made of blocks. Open a folder, open a note, follow `[[links]]`.\n\nTry these: [[Inheritance in Java]], [[Joins in SQL]]."
+        },
+        {
+          "kind": "callout",
+          "tone": "tip",
+          "text": "Ask ChatGPT for a note using the generation prompt, paste the JSON into Import, and it appears in its folder."
+        },
+        {
+          "kind": "link",
+          "target": "java-hashmap",
+          "label": "HashMap internals"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "schemaVersion": 1,
+      "id": "java-inheritance",
+      "title": "Inheritance in Java",
+      "folder": "Java/OOP",
+      "tags": [
+        "java",
+        "oop"
+      ],
+      "links": [
+        "java-polymorphism",
+        "q-super-vs-this"
+      ],
+      "blocks": [
+        {
+          "kind": "markdown",
+          "text": "A subclass **reuses** and **extends** a parent class. See also [[java-polymorphism]]."
+        },
+        {
+          "kind": "explanation",
+          "n": 1,
+          "title": "The idea",
+          "text": "Think of `Animal` as the general form. `Dog extends Animal` gets everything `Animal` has, then adds its own behaviour."
+        },
+        {
+          "kind": "explanation",
+          "n": 2,
+          "title": "The syntax",
+          "text": "Use `extends`. A class can extend **one** class but implement many interfaces."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "caption": "Dog inherits eat()",
+          "code": "class Animal {\n    void eat() { System.out.println(\"eating\"); }\n}\n\nclass Dog extends Animal {\n    void bark() { System.out.println(\"woof\"); }\n}"
+        },
+        {
+          "kind": "explanation",
+          "n": 3,
+          "title": "super vs this",
+          "text": "`this` is the current object. `super` reaches the parent's constructor and methods."
+        },
+        {
+          "kind": "image",
+          "url": "https://placehold.co/800x360/png?text=Animal+%E2%86%92+Dog",
+          "caption": "Class hierarchy (placeholder image)"
+        },
+        {
+          "kind": "callout",
+          "tone": "warn",
+          "text": "Fields are not overridden, only hidden. Methods are overridden."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Keyword",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "extends",
+              "Inherit from a class"
+            ],
+            [
+              "implements",
+              "Adopt an interface"
+            ],
+            [
+              "super",
+              "Parent reference"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "schemaVersion": 1,
+      "id": "java-polymorphism",
+      "title": "Polymorphism",
+      "folder": "Java/OOP",
+      "tags": [
+        "java",
+        "oop"
+      ],
+      "links": [
+        "java-inheritance",
+        "Inheritance in Java"
+      ],
+      "blocks": [
+        {
+          "kind": "explanation",
+          "n": 1,
+          "title": "One call, many forms",
+          "text": "A parent reference can hold any child object, and the child's version of a method runs."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "caption": "",
+          "code": "Animal a = new Dog();\na.eat(); // Dog's behaviour if overridden"
+        },
+        {
+          "kind": "tabs",
+          "id": "tabs-3734e4cf",
+          "tabs": [
+            {
+              "label": "Java",
+              "blocks": [
+                {
+                  "kind": "code",
+                  "lang": "java",
+                  "caption": "",
+                  "code": "Animal a = new Dog();"
+                }
+              ]
+            },
+            {
+              "label": "Kotlin",
+              "blocks": [
+                {
+                  "kind": "code",
+                  "lang": "kotlin",
+                  "caption": "",
+                  "code": "val a: Animal = Dog()"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "markdown",
+          "text": "Builds on [[Inheritance in Java]]."
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "schemaVersion": 1,
+      "id": "java-hashmap",
+      "title": "HashMap internals",
+      "folder": "Java/Collections",
+      "tags": [
+        "java",
+        "collections"
+      ],
+      "links": [
+        "java-inheritance",
+        "q-hashmap-vs-concurrent"
+      ],
+      "blocks": [
+        {
+          "kind": "explanation",
+          "n": 1,
+          "title": "Buckets",
+          "text": "A HashMap is an array of buckets. The key's hash picks the bucket."
+        },
+        {
+          "kind": "stepper",
+          "id": "stepper-3d0fb56f",
+          "title": "How put() runs",
+          "lang": "java",
+          "code": "int h = key.hashCode();\nint i = h & (cap - 1);\nBucket b = table[i];\nif (b == null) table[i] = new Node(key, v);\nelse b.addOrReplace(key, v);",
+          "steps": [
+            {
+              "lines": [
+                1,
+                1
+              ],
+              "title": "Hash",
+              "text": "Get the key's hash."
+            },
+            {
+              "lines": [
+                2,
+                3
+              ],
+              "title": "Pick the bucket",
+              "text": "Mask the hash to an index and read that slot."
+            },
+            {
+              "lines": [
+                4,
+                5
+              ],
+              "title": "Insert",
+              "text": "Empty slot: store. Otherwise walk the chain and compare with equals()."
+            }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "quiz-dd04a226",
+          "questions": [
+            {
+              "q": "What decides equal keys in the same bucket?",
+              "options": [
+                "compareTo",
+                "equals",
+                "toString"
+              ],
+              "answer": 1,
+              "why": "Same bucket does not mean same key."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Operation",
+            "Average",
+            "Worst"
+          ],
+          "rows": [
+            [
+              "get",
+              "O(1)",
+              "O(n)"
+            ],
+            [
+              "put",
+              "O(1)",
+              "O(n)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "schemaVersion": 1,
+      "id": "sql-joins",
+      "title": "Joins in SQL",
+      "folder": "SQL/Joins",
+      "tags": [
+        "sql"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "kind": "markdown",
+          "text": "A join combines rows from two tables **on a condition**."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "caption": "INNER JOIN keeps only matches",
+          "code": "SELECT e.name, d.title\nFROM employees e\nINNER JOIN departments d ON d.id = e.dept_id;"
+        },
+        {
+          "kind": "callout",
+          "tone": "info",
+          "text": "LEFT JOIN keeps every row from the left table, with NULLs where nothing matched."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Join",
+            "Keeps"
+          ],
+          "rows": [
+            [
+              "INNER",
+              "Matches only"
+            ],
+            [
+              "LEFT",
+              "All left rows"
+            ],
+            [
+              "FULL",
+              "All rows both sides"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "interview",
+      "schemaVersion": 1,
+      "id": "interview-interview-java",
+      "title": "Java questions",
+      "folder": "Interview/Java",
+      "tags": [],
+      "links": [
+        "java-inheritance",
+        "java-hashmap"
+      ],
+      "questions": [
+        {
+          "id": "q-super-vs-this",
+          "q": "What is the difference between super and this?",
+          "say": "`this` refers to the current object. `super` refers to the parent part of it, so I can call the parent's constructor or an overridden method.",
+          "know": "`this(...)` and `super(...)` must be the first statement in a constructor and cannot both appear. `super.method()` calls the parent's version even if the child overrides it.",
+          "trap": "What happens if the parent has no no-arg constructor? The child must call `super(args)` explicitly, or it won't compile.",
+          "priority": "P0",
+          "depth": "L1",
+          "links": [
+            "java-inheritance"
+          ]
+        },
+        {
+          "id": "q-hashmap-vs-concurrent",
+          "q": "How is HashMap different from ConcurrentHashMap?",
+          "say": "HashMap isn't thread-safe. ConcurrentHashMap is, and it avoids locking the whole map so many threads can work at once.",
+          "know": "Java 8+ ConcurrentHashMap uses CAS and per-bin locking. It forbids null keys and values. Iterators are weakly consistent and never throw ConcurrentModificationException.",
+          "trap": "Why not just wrap HashMap with Collections.synchronizedMap? One lock for everything, so threads queue up.",
+          "priority": "P0",
+          "depth": "L2",
+          "links": [
+            "java-hashmap"
+          ]
+        },
+        {
+          "id": "q-equals-hashcode",
+          "q": "Why override both equals() and hashCode()?",
+          "say": "Hash-based collections use hashCode to pick a bucket and equals to confirm the key, so equal objects must have equal hash codes.",
+          "know": "If you override only equals, two equal objects can land in different buckets and the map can't find them. Use the same fields in both.",
+          "trap": "What if hashCode changes after the key is in a HashMap? The entry becomes unreachable.",
+          "priority": "P0",
+          "depth": "L2",
+          "links": []
+        },
+        {
+          "id": "q-abstract-vs-interface",
+          "q": "Abstract class or interface?",
+          "say": "An interface describes what something can do. An abstract class shares state and partial implementation for related classes.",
+          "know": "A class can implement many interfaces but extend one class. Interfaces can have default and static methods since Java 8. Abstract classes can have constructors and fields.",
+          "trap": "Can an interface have state? Only constants, public static final.",
+          "priority": "P1",
+          "depth": "L2",
+          "links": [
+            "java-inheritance"
+          ]
+        },
+        {
+          "id": "q-gc-basics",
+          "q": "How does garbage collection decide what to free?",
+          "say": "The JVM frees objects that can no longer be reached from live roots such as thread stacks and static fields.",
+          "know": "Generational heap: most objects die young, so young collections are cheap and frequent. Collectors differ in pause time and throughput.",
+          "trap": "Can you force GC? System.gc() is only a hint.",
+          "priority": "P1",
+          "depth": "L3",
+          "links": []
+        }
+      ]
+    },
+    {
+      "type": "interview",
+      "schemaVersion": 1,
+      "id": "interview-interview-sql",
+      "title": "SQL questions",
+      "folder": "Interview/SQL",
+      "tags": [],
+      "links": [
+        "sql-joins"
+      ],
+      "questions": [
+        {
+          "id": "q-inner-vs-left",
+          "q": "INNER JOIN vs LEFT JOIN?",
+          "say": "INNER keeps only rows that match in both tables. LEFT keeps every row from the left table and fills the right side with NULL when nothing matches.",
+          "know": "A WHERE filter on a right-table column turns a LEFT JOIN back into an INNER JOIN. Put that condition in the ON clause instead.",
+          "trap": "How do you find rows with no match? LEFT JOIN and filter `right.id IS NULL`.",
+          "priority": "P0",
+          "depth": "L1",
+          "links": [
+            "sql-joins"
+          ]
+        },
+        {
+          "id": "q-where-vs-having",
+          "q": "WHERE vs HAVING?",
+          "say": "WHERE filters rows before grouping. HAVING filters groups after aggregation.",
+          "know": "WHERE can't use aggregate functions. HAVING can. Filtering early with WHERE is cheaper.",
+          "trap": "Can you use HAVING without GROUP BY? Yes, the whole table is one group.",
+          "priority": "P0",
+          "depth": "L1",
+          "links": []
+        },
+        {
+          "id": "q-index-basics",
+          "q": "What does an index do and what does it cost?",
+          "say": "It lets the database find rows without scanning the table, like a book index. It costs space and slows writes.",
+          "know": "B-tree indexes help equality and range queries. Column order matters in composite indexes. Low-selectivity columns gain little.",
+          "trap": "Why might the database ignore your index? Function on the column, low selectivity, or stale statistics.",
+          "priority": "P1",
+          "depth": "L2",
+          "links": []
+        }
+      ]
+    },
+    {
+      "type": "interview",
+      "schemaVersion": 1,
+      "id": "interview-interview-spring-boot",
+      "title": "Spring Boot questions",
+      "folder": "Interview/Spring Boot",
+      "tags": [],
+      "links": [],
+      "questions": [
+        {
+          "id": "q-dependency-injection",
+          "q": "What is dependency injection?",
+          "say": "Instead of a class creating its dependencies, the framework gives them to it. That makes code easier to test and swap.",
+          "know": "Constructor injection is preferred: dependencies are explicit and fields can be final. Spring builds and wires beans from the application context.",
+          "trap": "What's wrong with field injection? Hidden dependencies and harder tests.",
+          "priority": "P0",
+          "depth": "L1",
+          "links": []
+        },
+        {
+          "id": "q-autoconfig",
+          "q": "How does Spring Boot auto-configuration work?",
+          "say": "It looks at the classpath and your properties and configures sensible beans for you, backing off if you define your own.",
+          "know": "@SpringBootApplication enables component scanning and auto-configuration. Conditions such as @ConditionalOnClass decide what applies.",
+          "trap": "How do you see what was applied? Run with --debug for the conditions report.",
+          "priority": "P1",
+          "depth": "L2",
+          "links": []
+        },
+        {
+          "id": "q-transactional",
+          "q": "What does @Transactional do?",
+          "say": "It wraps a method in a database transaction: commit on success, roll back on a runtime exception.",
+          "know": "It works through proxies, so calling a transactional method from the same class bypasses it. Checked exceptions don't roll back by default.",
+          "trap": "Why didn't my rollback happen? Self-invocation, or a checked exception.",
+          "priority": "P1",
+          "depth": "L3",
+          "links": []
+        }
+      ]
+    },
+    {
+      "type": "coding",
+      "schemaVersion": 1,
+      "id": "coding-interview-coding-arrays",
+      "title": "Arrays problems",
+      "folder": "Interview/Coding/Arrays",
+      "tags": [],
+      "links": [
+        "java-hashmap"
+      ],
+      "problems": [
+        {
+          "id": "c-two-sum",
+          "title": "Two Sum",
+          "difficulty": "Easy",
+          "statement": "Given an array `nums` and a `target`, return the indices of the two numbers that add up to `target`. Exactly one answer exists.\n\nExample: `nums = [2,7,11,15]`, `target = 9` returns `[0,1]`.",
+          "hint": "For each number, what value would complete the pair? Where can you look that up in O(1)?",
+          "solution": {
+            "lang": "java",
+            "code": "int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        Integer j = seen.get(target - nums[i]);\n        if (j != null) return new int[]{j, i};\n        seen.put(nums[i], i);\n    }\n    return new int[0];\n}",
+            "explanation": "One pass with a HashMap from value to index. Check for the complement before inserting, so an element is never paired with itself.\n\n**Time** O(n), **space** O(n). The brute-force double loop is O(n²)."
+          },
+          "links": [
+            "java-hashmap"
+          ]
+        },
+        {
+          "id": "c-max-subarray",
+          "title": "Maximum Subarray",
+          "difficulty": "Medium",
+          "statement": "Find the contiguous subarray with the largest sum and return that sum.\n\nExample: `[-2,1,-3,4,-1,2,1,-5,4]` returns `6`.",
+          "hint": "At each position, is it better to extend the running subarray or start fresh?",
+          "solution": {
+            "lang": "java",
+            "code": "int maxSubArray(int[] nums) {\n    int best = nums[0], cur = nums[0];\n    for (int i = 1; i < nums.length; i++) {\n        cur = Math.max(nums[i], cur + nums[i]);\n        best = Math.max(best, cur);\n    }\n    return best;\n}",
+            "explanation": "Kadane's algorithm: `cur` is the best sum ending here. If the running sum is negative, drop it.\n\n**Time** O(n), **space** O(1)."
+          },
+          "links": []
+        }
+      ]
+    }
+  ]
+}

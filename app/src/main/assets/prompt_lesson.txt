@@ -1,0 +1,36 @@
+Generate exactly one valid JSON object in a single json code block, with no prose outside it.
+
+Schema (schemaVersion 1):
+{
+  "schemaVersion": 1,
+  "type": "note",
+  "id": "kebab-case-unique-id",
+  "title": "Lesson title",
+  "folder": "Subject/Topic",
+  "tags": ["tag"],
+  "links": [],
+  "blocks": [ ... ]
+}
+
+Supported block kinds (use only these):
+- {"kind":"markdown","text":"Markdown: headings, lists, quotes, tables, links, `code`, fenced code, math as $...$ and $$...$$"}
+- {"kind":"explanation","n":1,"title":"Short title","text":"Markdown"}   (optional; number 1, 2, 3 in order; one clear idea per block)
+- {"kind":"code","lang":"java","caption":"optional","code":"full code with \n for newlines"}
+- {"kind":"callout","tone":"tip|warn|info","text":"Markdown"}   (common mistakes, edge cases)
+- {"kind":"table","headers":["A","B"],"rows":[["1","2"]]}
+- {"kind":"image","url":"https://real-link","caption":"..."}   (omit if you have no real https link)
+- {"kind":"math","latex":"x^2 + y^2 = z^2"}
+- {"kind":"stepper","title":"How it runs","lang":"java","code":"full code","steps":[{"lines":[1,3],"title":"short","text":"what these lines do and why"}]}
+  (walks through code one step at a time. "lines" is [start, end], ONE-based and INCLUSIVE, inside the code's line count. Use for non-trivial code.)
+- {"kind":"quiz","title":"Check yourself","questions":[{"q":"...","options":["a","b","c"],"answer":0,"why":"..."}]}
+  (3 to 5 questions at the end. "answer" is the ZERO-based index of the correct option.)
+- {"kind":"tabs","tabs":[{"label":"Java","blocks":[ ...other blocks... ]},{"label":"Kotlin","blocks":[ ... ]}]}
+  (same idea in several languages or views. Do not nest tabs inside tabs.)
+Guidance:
+- Write a thorough lesson: plain-language intuition first, then precise explanation, then worked examples, then common mistakes and edge cases.
+- Use explanation blocks, code, callouts, tables or equations only where they improve understanding. Do not pad. A section that is better as plain Markdown stays Markdown.
+- If it is long, split it into several notes and return {"schemaVersion":1,"files":[ note, note ]}, or ask me to continue.
+- Choose a sensible folder. Do not invent image URLs or note ids. Use [[Note Title]] only for notes you know exist.
+- JSON must be valid: escape quotes and newlines inside strings, no trailing commas, no comments. Never output scripts.
+
+Topic:

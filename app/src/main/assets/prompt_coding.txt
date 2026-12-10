@@ -1,0 +1,28 @@
+Generate exactly one valid JSON object in a single json code block, with no prose outside it.
+
+Schema (schemaVersion 1):
+{
+  "schemaVersion": 1,
+  "type": "coding",
+  "folder": "Interview/Coding/Arrays",
+  "problems": [
+    {
+      "id": "c-two-sum",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "statement": "Markdown problem statement with an example input and output.",
+      "hint": "One nudge that does not give the answer away.",
+      "solution": {"lang": "java", "code": "full solution code with \n for newlines", "explanation": "Markdown: approach, why it works, time and space complexity."},
+      "links": []
+    }
+  ]
+}
+
+Rules:
+- difficulty is exactly Easy, Medium or Hard.
+- Use a stable kebab-case id per problem that starts with c-. Do not reuse ids.
+- The solution must compile and be correct. State complexity. Mention the common wrong approach.
+- links may hold ids of notes or questions only if you are sure they exist. Otherwise leave it empty.
+- JSON must be valid: escape quotes and newlines inside strings, no trailing commas, no comments.
+
+Topic, difficulty and number of problems:
