@@ -27,8 +27,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # ubuntu-latest already has the Android SDK (ANDROID_HOME). Just accept licenses and make sure
+      # the platform and build-tools this project needs are present.
+      - name: Prepare Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;34.0.0"
 
       # The repo has no gradle-wrapper.jar, so use Gradle 8.9 directly.
       # After running `gradle wrapper` once and committing the wrapper, you can switch to ./gradlew.
